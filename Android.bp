@@ -16912,3 +16912,18 @@ vintf_fragment {
     src: "proprietary/vendor/etc/vintf/manifest/vendor.samsung.hardware.wifi@2.0-service.xml",
     soc_specific: true,
 }
+
+// Samsung stock rild overrides AOSP hardware/ril/rild (and its duplicate rild.rc)
+// so only vendor.samsung.rilchip.mediatek.rc starts /vendor/bin/hw/rild.
+cc_prebuilt_binary {
+    name: "z_a04_rild",
+    stem: "rild",
+    relative_install_path: "hw",
+    soc_specific: true,
+    overrides: ["rild"],
+    srcs: ["proprietary/vendor/bin/hw/rild"],
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+}
