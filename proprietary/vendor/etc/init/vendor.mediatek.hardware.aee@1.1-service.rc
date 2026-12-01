@@ -1,0 +1,10 @@
+service aee.log-1-1 /vendor/bin/hw/vendor.mediatek.hardware.aee@1.1-service
+# [host_init_verifier]     interface vendor.mediatek.hardware.aee@1.1::IAee AEE
+# [host_init_verifier]     interface vendor.mediatek.hardware.aee@1.1::IAee default
+# [host_init_verifier]     interface vendor.mediatek.hardware.aee@1.0::IAee AEE
+# [host_init_verifier]     interface vendor.mediatek.hardware.aee@1.0::IAee default
+    class hal
+    oneshot
+    disabled
+    user root
+    group root debuggerd
